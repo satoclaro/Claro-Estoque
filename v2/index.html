@@ -6,29 +6,30 @@
 :root{--red:#e30613;--red2:#b00510;--bg:#121212;--card:#1e1e1e;--line:#333;--txt:#f5f5f5;--mut:#aaa}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--txt)}
 header{display:flex;align-items:center;gap:14px;padding:16px 20px;background:linear-gradient(90deg,#1a1a1a,#2a0507);border-bottom:3px solid var(--red)}
-header img{width:58px;height:58px;border-radius:50%;object-fit:cover;background:#fff}
+header img{width:58px;height:58px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
 h1{margin:0;font-size:24px}header p{margin:4px 0 0;color:var(--mut);font-size:13px}
+.head-hoje{margin-left:auto;text-align:center;flex:none}
+.head-hoje span{display:block;font-size:32px;font-weight:bold;line-height:1;color:var(--red)}
+.head-hoje small{color:var(--mut);font-size:13px}
 main{max-width:980px;margin:0 auto;padding:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
 label{display:block;font-weight:bold;margin:14px 0 6px;font-size:14px}
 input,select{width:100%;padding:12px;border-radius:8px;border:1px solid #444;background:#0f0f0f;color:#fff;font-size:16px}
-.hint{font-size:12px;color:var(--mut);margin-top:5px}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
 .btn{border:0;border-radius:8px;padding:11px 14px;color:#fff;font-weight:bold;cursor:pointer;font-size:14px}
-.save{background:#16a34a}.scan{background:var(--red)}.load{background:#2563eb}.del{background:#dc2626}.deliv{background:#7c3aed}.exp{background:#ea580c}.imp{background:#0891b2}.ghost{background:#374151}
+.save{background:#16a34a}.scan{background:var(--red)}
 .btn:hover{filter:brightness(1.15)}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
-th{color:#ffb3b8} .badge{background:var(--red);color:#fff;padding:2px 7px;border-radius:20px;font-size:11px}
-.reg{background:#171717;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px;cursor:pointer;line-height:1.55;font-size:14px;word-break:break-word}
-.reg:hover{border-color:var(--red)}
-.reg.sel{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
-.reg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.reg-actions .btn{flex:1;padding:9px 10px;font-size:13px}
-.dup{background:#0891b2}
 .mov-toggle{display:flex;gap:10px;margin:2px 0 4px}
 .mov-btn{flex:1;padding:13px;border-radius:8px;border:2px solid #444;background:#0f0f0f;color:#fff;font-weight:bold;cursor:pointer;font-size:16px}
 .mov-btn.active-cliente{background:#16a34a;border-color:#16a34a}
 .mov-btn.active-reversa{background:var(--red);border-color:var(--red)}
+.tipo-display{width:100%;padding:12px;border-radius:8px;border:1px solid #444;background:#0f0f0f;color:#fff;font-size:16px;min-height:47px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{padding:10px 16px;border-radius:999px;border:1px solid #444;background:#171717;color:#ddd;font-weight:bold;cursor:pointer;font-size:14px}
+.chip.active{border-color:#10b981;color:#6ee7b7;background:#052e22;box-shadow:0 0 0 1px #10b981}
+.io-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.io-grid .btn{padding:14px 10px;font-size:15px;text-align:center;margin:0}
+.imp2{background:#f59e0b;color:#111;display:block}
+.expj{background:#7c3aed}.expc{background:#059669}.expp{background:var(--red)}
 .counters{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
 .counter{flex:1;min-width:90px;background:#171717;border:1px solid var(--line);border-radius:10px;padding:12px 8px;text-align:center}
 .counter span{display:block;font-size:26px;font-weight:bold;line-height:1.1}
@@ -36,6 +37,25 @@ th{color:#ffb3b8} .badge{background:var(--red);color:#fff;padding:2px 7px;border
 .counter-total{background:#172554;border:2px solid #2563eb}.counter-total span{color:#60a5fa}.counter-total small{color:#93c5fd}
 .counter-inst{background:#052e16;border:2px solid #16a34a}.counter-inst span{color:#4ade80}.counter-inst small{color:#86efac}
 .counter-rev{background:#450a0a;border:2px solid #e30613}.counter-rev span{color:#f87171}.counter-rev small{color:#fca5a5}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.filter-btn{padding:9px 16px;border-radius:999px;border:1px solid #444;background:#171717;color:#ddd;font-weight:bold;cursor:pointer;font-size:14px}
+.filter-btn.active{background:var(--red);border-color:var(--red);color:#fff}
+.reg{background:#171717;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer;line-height:1.55;font-size:14px;word-break:break-word}
+.reg:hover{border-color:var(--red)}
+.reg.sel{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.reg-badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:bold}
+.badge-tipo{background:#0c2d48;color:#7dd3fc;border:1px solid #0369a1}
+.badge-cliente{background:#0284c7;color:#fff}
+.badge-reversa{background:#f59e0b;color:#111}
+.badge-pend{background:#450a0a;color:#fca5a5;border:1px solid #7f1d1d}
+.reg-title{font-size:20px;font-weight:bold;line-height:1.3}
+.reg-code{font-size:15px;margin-top:2px}
+.reg-meta{color:var(--mut);font-size:13px;margin-top:4px}
+.reg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.reg-actions .btn{flex:1;padding:10px;font-size:13px;min-width:90px}
+.load{background:#0284c7}.deliv{background:#16a34a}.dup{background:#0891b2}
+.del2{background:#2a0a0a;color:#f87171;border:1px solid #7f1d1d}
 footer{position:sticky;bottom:0;background:#0a0a0a;border-top:2px solid var(--red);text-align:center;padding:12px;font-size:13px}
 #modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9;padding:20px;text-align:center}
 .scan-wrap{position:relative;width:100%;max-width:520px;margin:0 auto}
@@ -45,21 +65,30 @@ footer{position:sticky;bottom:0;background:#0a0a0a;border-top:2px solid var(--re
 .aim-plus::before,.aim-plus::after{content:'';position:absolute;background:#ff1a1a;box-shadow:0 0 6px rgba(0,0,0,.9),0 0 10px rgba(255,0,0,.8)}
 .aim-plus::before{left:50%;top:0;width:6px;height:100%;transform:translateX(-50%)}
 .aim-plus::after{top:50%;left:0;height:6px;width:100%;transform:translateY(-50%)}
-@media print{header,.no-print,footer{position:static}body{background:#fff;color:#000}.card{border:1px solid #999;background:#fff}input,select{background:#fff;color:#000}}
+.ghost{background:#374151}
+@media print{header,.no-print,footer{position:static}body{background:#fff;color:#000}.card{border:1px solid #999;background:#fff}input{background:#fff;color:#000}}
 </style></head><body>
-<header><img src="logo.png" alt="Claro"><div><h1>Controle de Equipamentos</h1><p>Uso diário do técnico de telecom - Claro</p></div></header>
+<header><img src="logo.png" alt="Claro"><div><h1>Controle de Equipamentos</h1><p>Registro diário do técnico • Claro</p></div><div class="head-hoje"><span id="cntHoje">0</span><small>hoje</small></div></header>
 <main>
 <section class="card">
-<label for="contrato">1. Número do contrato (clique no campo para colar da área de transferência)</label>
-<input id="contrato" placeholder="Clique para colar o contrato" autocomplete="off">
-<label>2. Tipo de movimentação</label>
+<label for="contrato">1 • Número do contrato</label>
+<input id="contrato" placeholder="Toque para colar ou digite o contrato" autocomplete="off">
+<label>2 • Movimento</label>
 <div class="mov-toggle">
 <button class="mov-btn active-cliente" id="btnMovCliente" type="button">Cliente</button>
 <button class="mov-btn" id="btnMovReversa" type="button">Reversa</button>
 </div>
-<label for="tipo">3. Tipo de equipamento</label>
-<select id="tipo"><option value="">Selecione ou leia o código</option><option>EMTA (HFC)</option><option>ONT (GPON)</option><option>Decoder</option><option>Smartcard</option><option>Chip</option><option>Mesh Wi-Fi</option></select>
-<label for="barcode">4. Código de barras</label>
+<label>3 • Tipo de equipamento</label>
+<div class="tipo-display" id="tipoDisplay">Selecione o tipo abaixo</div>
+<div class="chips" id="chips">
+<button class="chip" type="button" data-tipo="EMTA (HFC)">EMTA (HFC)</button>
+<button class="chip" type="button" data-tipo="ONT (GPON)">ONT (GPON)</button>
+<button class="chip" type="button" data-tipo="Decoder">Decoder</button>
+<button class="chip" type="button" data-tipo="Smartcard">Smartcard</button>
+<button class="chip" type="button" data-tipo="Chip">Chip</button>
+<button class="chip" type="button" data-tipo="Mesh Wi-Fi">Mesh Wi-Fi</button>
+</div>
+<label for="barcode">4 • Código de barras</label>
 <input id="barcode" placeholder="Digite ou leia o código" autocomplete="off">
 <button class="btn scan" id="btnScan" type="button" style="width:100%;margin-top:10px">📷 Ler código</button>
 <div style="margin-top:16px">
@@ -67,13 +96,13 @@ footer{position:sticky;bottom:0;background:#0a0a0a;border-top:2px solid var(--re
 </div>
 </section>
 <section class="card no-print">
-<label>Importar / Exportar</label>
-<div class="row">
-<button class="btn exp" id="expJson">Exportar JSON</button>
-<button class="btn exp" id="expCsv">Exportar CSV</button>
-<button class="btn exp" id="expPdf">Exportar PDF</button>
-<label class="btn imp" style="text-align:center;margin:0">Importar JSON/CSV<input id="fileImp" type="file" accept=".json,.csv" hidden></label>
-</div><p class="hint">PDF: abre a impressão do navegador - escolha "Salvar como PDF". Os dados ficam salvos neste navegador (localStorage).</p>
+<label style="margin-top:0">⬇ Importar e exportar</label>
+<div class="io-grid">
+<label class="btn imp2">⬆ Importar<input id="fileImp" type="file" accept=".json,.csv" hidden></label>
+<button class="btn expj" id="expJson" type="button">JSON</button>
+<button class="btn expc" id="expCsv" type="button">CSV</button>
+<button class="btn expp" id="expPdf" type="button">PDF</button>
+</div>
 </section>
 <section class="card"><h2 style="margin-top:0">Registros</h2>
 <div class="counters">
@@ -81,16 +110,24 @@ footer{position:sticky;bottom:0;background:#0a0a0a;border-top:2px solid var(--re
 <div class="counter counter-inst"><span id="cntInstalados">0</span><small>Instalados</small></div>
 <div class="counter counter-rev"><span id="cntReversas">0</span><small>Reversas</small></div>
 </div>
-<input id="busca" placeholder="Buscar por contrato, código ou tipo...">
+<input id="busca" placeholder="Buscar contrato, código de barras ou tipo..." style="margin-top:10px">
+<div class="filters" id="filters">
+<button class="filter-btn active" type="button" data-filtro="Todos">Todos</button>
+<button class="filter-btn" type="button" data-filtro="Cliente">Cliente</button>
+<button class="filter-btn" type="button" data-filtro="Reversa">Reversa</button>
+<button class="filter-btn" type="button" data-filtro="Entregas pendentes">Entregas pendentes</button>
+</div>
 <div id="lista" style="margin-top:12px"></div>
 <p id="empty">Nenhum registro ainda.</p></section>
 </main>
-<footer>Criado por: Fernando Sato - Versão 1.6 - 06/12/2026 22:58</footer>
+<footer>Criado por: Fernando Sato - Versão 1.7 - 07/12/2026 00:34</footer>
 <div id="modal"><h2>Ler código de barras</h2><div class="scan-wrap"><video id="video" playsinline></video><div class="aim-box"></div><div class="aim-plus"></div></div><p id="scanMsg">Centralize o sinal de + sobre o código de barras. Só o código que estiver na mira será lido.</p><button class="btn ghost" id="btnCloseScan">Fechar</button></div>
 
 <script>
 const KEY='controleEquipamentosV14';
 let movSel='Cliente';
+let tipoSel='';
+let filterSel='Todos';
 let regs=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('controleEquipamentosV13')||localStorage.getItem('controleEquipamentosV12')||'[]'); let selId=null; let stream=null;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -110,38 +147,50 @@ function detect(code){
  if(/^\d{11,12}$/.test(c))return 'Smartcard';
  return '';
 }
-$('barcode').addEventListener('input',e=>{const t=detect(e.target.value); if(t)$('tipo').value=t;});
+function setTipo(v){tipoSel=v||''; $('tipoDisplay').textContent=tipoSel||'Selecione o tipo abaixo'; document.querySelectorAll('#chips .chip').forEach(ch=>ch.classList.toggle('active',ch.dataset.tipo===tipoSel));}
+document.querySelectorAll('#chips .chip').forEach(ch=>{ch.onclick=()=>setTipo(ch.dataset.tipo);});
+$('barcode').addEventListener('input',e=>{const t=detect(e.target.value); if(t)setTipo(t);});
 function setMov(v){movSel=(v==='Reversa')?'Reversa':'Cliente'; $('btnMovCliente').classList.toggle('active-cliente',movSel==='Cliente'); $('btnMovReversa').classList.toggle('active-reversa',movSel==='Reversa');}
 $('btnMovCliente').onclick=()=>setMov('Cliente');
 $('btnMovReversa').onclick=()=>setMov('Reversa');
 $('contrato').addEventListener('click',async()=>{try{const t=await navigator.clipboard.readText(); if(t)$('contrato').value=t.trim();}catch(e){$('contrato').focus();}});
+function matchFilter(r){
+ if(filterSel==='Cliente')return r.movimento==='Cliente';
+ if(filterSel==='Reversa')return r.movimento==='Reversa';
+ if(filterSel==='Entregas pendentes')return r.movimento==='Reversa'&&!r.entregaEm;
+ return true;
+}
+document.querySelectorAll('#filters .filter-btn').forEach(b=>{b.onclick=()=>{filterSel=b.dataset.filtro; document.querySelectorAll('#filters .filter-btn').forEach(x=>x.classList.toggle('active',x===b)); render();};});
 function render(){
  $('cntTotal').textContent=regs.length;
  $('cntInstalados').textContent=regs.filter(r=>r.movimento==='Cliente').length;
  $('cntReversas').textContent=regs.filter(r=>r.movimento==='Reversa').length;
+ const hoje=new Date().toLocaleDateString('pt-BR');
+ $('cntHoje').textContent=regs.filter(r=>String(r.criadoEm||'').startsWith(hoje)).length;
  const q=($('busca').value||'').toLowerCase();
- const list=regs.filter(r=>!q||JSON.stringify(r).toLowerCase().includes(q));
+ const list=regs.filter(r=>matchFilter(r)&&(!q||JSON.stringify(r).toLowerCase().includes(q)));
  $('empty').style.display=list.length?'none':'block';
+ $('empty').textContent=regs.length?'Nenhum registro encontrado para esta busca ou filtro.':'Nenhum registro ainda.';
  $('lista').innerHTML=list.map(r=>`<div class="reg${selId===r.id?' sel':''}" onclick="loadReg(${r.id})">
-<div><strong>Contrato:</strong> ${esc(r.contrato)}</div>
-${r.movimento==='Reversa'?`<div><span class="badge">Reversa</span></div>`:''}
-<div><strong>Equipamento:</strong> ${esc(r.tipo)}</div>
-<div><strong>Código de barras:</strong> ${esc(r.barcode)}</div>
-<div><strong>Registro:</strong> ${esc(r.criadoEm||'')}</div>
-${r.movimento==='Reversa'?`<div><strong>Entrega:</strong> ${esc(r.entregaEm||'Pendente')}</div>`:''}
+<div class="reg-badges"><span class="pill badge-tipo">${esc(r.tipo)}</span>${r.movimento==='Reversa'?`<span class="pill badge-reversa">Reversa</span>${!r.entregaEm?`<span class="pill badge-pend">Entrega pendente</span>`:''}`:`<span class="pill badge-cliente">Cliente</span>`}</div>
+<div class="reg-title">Contrato ${esc(r.contrato)}</div>
+<div class="reg-code">${esc(r.barcode)}</div>
+<div class="reg-meta">Registrado em ${esc(r.criadoEm||'')}</div>
+${r.movimento==='Reversa'?`<div class="reg-meta">Entrega: ${esc(r.entregaEm||'Pendente')}</div>`:''}
 <div class="reg-actions">
+<button class="btn load" type="button" onclick="event.stopPropagation();loadReg(${r.id})">✎ Carregar</button>
 ${r.movimento==='Reversa'&&!r.entregaEm?`<button class="btn deliv" type="button" onclick="event.stopPropagation();deliverReg(${r.id})">Entrega</button>`:''}
 <button class="btn dup" type="button" onclick="event.stopPropagation();dupReg(${r.id})">Duplicar</button>
-<button class="btn del" type="button" onclick="event.stopPropagation();delReg(${r.id})">Excluir</button>
+<button class="btn del2" type="button" onclick="event.stopPropagation();delReg(${r.id})">🗑 Excluir</button>
 </div></div>`).join('');
 }
 $('busca').addEventListener('input',render);
 $('btnSave').onclick=()=>{
- const r={id:Date.now(),contrato:$('contrato').value.trim(),movimento:movSel,tipo:$('tipo').value,barcode:$('barcode').value.trim(),criadoEm:now(),entregaEm:''};
+ const r={id:Date.now(),contrato:$('contrato').value.trim(),movimento:movSel,tipo:tipoSel,barcode:$('barcode').value.trim(),criadoEm:now(),entregaEm:''};
  if(!r.contrato||!r.tipo||!r.barcode){alert('Preencha contrato, tipo de equipamento e codigo de barras.');return;}
  regs.unshift(r); selId=r.id; saveLS(); render();
 };
-window.loadReg=id=>{const r=regs.find(x=>x.id===id); if(!r)return; selId=id; $('contrato').value=r.contrato; setMov(r.movimento); $('tipo').value=r.tipo; $('barcode').value=r.barcode; render(); window.scrollTo({top:0,behavior:'smooth'});};
+window.loadReg=id=>{const r=regs.find(x=>x.id===id); if(!r)return; selId=id; $('contrato').value=r.contrato; setMov(r.movimento); setTipo(r.tipo); $('barcode').value=r.barcode; render(); window.scrollTo({top:0,behavior:'smooth'});};
 window.delReg=id=>{if(confirm('Excluir este registro?')){regs=regs.filter(x=>x.id!==id); if(selId===id)selId=null; saveLS(); render();}};
 window.dupReg=id=>{const r=regs.find(x=>x.id===id); if(!r)return; const c={...r,id:Date.now(),criadoEm:now(),entregaEm:''}; regs.unshift(c); selId=c.id; saveLS(); render();};
 window.deliverReg=id=>{const r=regs.find(x=>x.id===id); if(!r||r.movimento!=='Reversa')return; r.entregaEm=now(); saveLS(); render();};
@@ -158,7 +207,6 @@ $('fileImp').onchange=async e=>{
  }catch(err){alert('Nao foi possivel importar o arquivo.');}
  e.target.value='';
 };
-// Camera / BarcodeDetector
 $('btnScan').onclick=async()=>{
  $('modal').style.display='block';
  if(!('BarcodeDetector' in window)){$('scanMsg').textContent='Este navegador nao tem leitura automatica (BarcodeDetector). Use Chrome no Android ou digite o codigo manualmente.'; return;}
@@ -166,7 +214,7 @@ $('btnScan').onclick=async()=>{
   stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
   $('video').srcObject=stream; await $('video').play();
   const det=new BarcodeDetector({formats:['code_128','code_39','ean_13','ean_8','qr_code','itf','upc_a','upc_e']});
-  const tick=async()=>{ if(!stream)return; try{const codes=await det.detect($('video')); if(codes.length){const vw=$('video').videoWidth||0, vh=$('video').videoHeight||0; const inAim=codes.filter(cd=>{if(!vw||!vh||!cd.boundingBox)return false; const cx=(cd.boundingBox.x+cd.boundingBox.width/2)/vw, cy=(cd.boundingBox.y+cd.boundingBox.height/2)/vh; return cx>=0.20&&cx<=0.80&&cy>=0.31&&cy<=0.69;}); if(inAim.length){$('barcode').value=inAim[0].rawValue; const t=detect(inAim[0].rawValue); if(t)$('tipo').value=t; closeScan(); return;} $('scanMsg').textContent='Código fora da mira — centralize o + sobre o código que você quer ler.';}}catch(e){} requestAnimationFrame(tick); };
+  const tick=async()=>{ if(!stream)return; try{const codes=await det.detect($('video')); if(codes.length){const vw=$('video').videoWidth||0, vh=$('video').videoHeight||0; const inAim=codes.filter(cd=>{if(!vw||!vh||!cd.boundingBox)return false; const cx=(cd.boundingBox.x+cd.boundingBox.width/2)/vw, cy=(cd.boundingBox.y+cd.boundingBox.height/2)/vh; return cx>=0.20&&cx<=0.80&&cy>=0.31&&cy<=0.69;}); if(inAim.length){$('barcode').value=inAim[0].rawValue; const t=detect(inAim[0].rawValue); if(t)setTipo(t); closeScan(); return;} $('scanMsg').textContent='Código fora da mira — centralize o + sobre o código que você quer ler.';}}catch(e){} requestAnimationFrame(tick); };
   tick();
  }catch(e){$('scanMsg').textContent='Camera nao autorizada ou indisponivel. Verifique a permissao e tente de novo, ou digite o codigo.';}
 };
