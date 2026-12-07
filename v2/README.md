@@ -2,7 +2,7 @@
 
 App em HTML para o controle diário de equipamentos do técnico de telecom, com leitura dos dados da etiqueta do EMTA / ONT.
 
-**Versão 1.4 — 06/12/2026 21:38**
+**Versão 1.5 — 06/12/2026 21:46**
 Criado por: Fernando Sato
 
 ## Como usar
@@ -45,11 +45,12 @@ Na seção **1. Cadastro de equipamento**, abaixo dos 4 campos:
 O botão **📷 Carregar foto da etiqueta** tem o mesmo tamanho dos outros botões da seção (Salvar e Carregar registro). Ao escolher a foto:
 
 1. A foto aparece logo abaixo dos botões e fica salva junto com o registro.
-2. O app tenta ler a etiqueta sozinho (OCR, pela internet na primeira vez) e preencher: fabricante, modelo, DOCSIS, fabricação, S/N, Input, CM MAC, EMTA MAC, senha do painel (12 dígitos), senha do Wi-Fi (8 dígitos) e os SSIDs `CLARO_...` / `NET_...`.
-3. O texto lido aparece em "Texto lido da etiqueta (OCR)" para conferência.
-4. Se a leitura não conseguir identificar algum campo, preencha manualmente — a foto continua salva.
+2. O app tenta ler a etiqueta sozinho (OCR, pela internet na primeira vez) e preencher: fabricante, modelo, DOCSIS, fabricação, S/N, Input, CM MAC, EMTA MAC, **usuário e senha do painel 192.168.0.1, usuário e senha do Wi-Fi e os SSIDs `CLARO_...` / `NET_...`**. Cada dado é procurado junto do rótulo dele na etiqueta (ex.: a senha do painel é o número de 12 dígitos da linha "Senha" perto de 192.168.0.1 / admin, e a senha do Wi-Fi é o número de 8 dígitos da linha "Senha Wi-Fi") — e não mais o primeiro número que aparecer na etiqueta, que na prática era o S/N ou o MAC. Números com espaço no meio (ex.: `1234 5678 9012`) e senhas na linha de baixo do rótulo também são lidos. Se a etiqueta não trouxer um usuário de Wi-Fi separado, o app usa o SSID 2.4 GHz como usuário.
+3. Depois da leitura o app diz o que encontrou e o que faltou (ex.: "Faltando: senha do Wi-Fi, SSID 5 GHz"). Se faltar algo, toque em **🔁 Tentar ler a etiqueta de novo** — a segunda leitura usa a foto original e costuma pegar o que a primeira não pegou.
+4. O texto lido aparece em "Texto lido da etiqueta (OCR)" para conferência.
+5. Se a leitura não conseguir identificar algum campo, preencha manualmente — a foto continua salva.
 
-**Confira todos os campos antes de salvar.** A leitura automática pode trocar letras por números (ex.: O por 0) na etiqueta.
+**Confira todos os campos antes de salvar.** A leitura automática pode trocar letras por números (ex.: O por 0) na etiqueta. Para a leitura funcionar melhor: fotografe a etiqueta de frente, bem iluminada, sem brilho e com a etiqueta ocupando boa parte da foto.
 
 ## Acesso ao equipamento
 
@@ -112,7 +113,7 @@ Tema escuro com vermelho Claro, logo ao lado do título "Controle de Equipamento
 
 ## Rodapé e versões
 
-Rodapé fixo do app: "Criado por: Fernando Sato — Versão 1.4 — 06/12/2026 21:38"
+Rodapé fixo do app: "Criado por: Fernando Sato — Versão 1.5 — 06/12/2026 21:46"
 
 A cada atualização, a versão sobe +0.1 e a data/hora do rodapé é atualizada.
 
@@ -121,6 +122,7 @@ A cada atualização, a versão sobe +0.1 e a data/hora do rodapé é atualizada
 - Versão 1.2 — 06/12/2026 21:25 — versão HTML avulsa (arquivo único para navegador) com README, distribuída em ZIP.
 - Versão 1.3 — 06/12/2026 21:28 — dados da etiqueta EMTA/ONT (fabricante, modelo, DOCSIS, fabricação, S/N, Input, CM MAC, EMTA MAC), acesso 192.168.0.1 (senha 12 dígitos) e Wi-Fi (senha 8 dígitos, SSID 2.4/5 GHz CLARO_/NET_), foto da etiqueta com leitura automática (OCR), contadores Total / Instalados / Reversas, botões Entrega, Desfazer e Duplicar no registro do dia, botões reorganizados por seção e campos coloridos.
 - Versão 1.4 — 06/12/2026 21:38 — mira em sinal de + no centro da câmera: só lê o código de barras que estiver na mira.
+- Versão 1.5 — 06/12/2026 21:46 — correção da leitura da etiqueta: usuários e senhas agora são procurados junto do rótulo deles (antes a senha pegava o primeiro número da etiqueta, que era o S/N ou o MAC, e os usuários nem eram procurados); números com espaço no meio e senhas na linha de baixo do rótulo; foto pré-processada (contraste) antes do OCR, segunda leitura automática na foto original quando falta algo, aviso dizendo o que foi encontrado e o que faltou, e botão "Tentar ler a etiqueta de novo".
 
 ## Arquivos deste ZIP
 
