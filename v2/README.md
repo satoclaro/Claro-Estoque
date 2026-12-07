@@ -1,131 +1,67 @@
 # Controle de Equipamentos - Claro
 
-App em HTML para o controle diário de equipamentos do técnico de telecom, com leitura dos dados da etiqueta do EMTA / ONT.
+App em HTML para o controle diario de equipamentos do tecnico de telecom.
 
-**Versão 1.5 — 06/12/2026 21:46**
+**Versão 1.3 - 06/12/2026 22:00**
 Criado por: Fernando Sato
 
 ## Como usar
 
 1. Extraia todos os arquivos deste ZIP para a mesma pasta.
 2. Abra o arquivo `index.html` no navegador do celular ou do computador (recomendado: Chrome).
-3. Não separe o `index.html` do `logo.png` — a logo ao lado do título é carregada desse arquivo.
+3. Nao separe o `index.html` do `logo.png` - a logo ao lado do titulo e carregada desse arquivo.
 
-Não precisa instalar nada nem ter servidor. Os registros ficam salvos no próprio navegador (localStorage), neste aparelho. Ao abrir a v1.4 pela primeira vez, os registros da v1.3 (ou da v1.2) são trazidos automaticamente.
-
-## Quantidades (topo do app)
-
-Três cartões coloridos, atualizados a cada registro:
-
-- **Total de equipamentos** — azul
-- **Instalados (Cliente)** — verde
-- **Reversas** — laranja
+Nao precisa instalar nada nem ter servidor. Os registros ficam salvos no proprio navegador (localStorage), neste aparelho.
 
 ## Os 4 campos
 
-1. **Número do contrato** (azul) — clique no campo para colar automaticamente o número que estiver na área de transferência.
-2. **Movimentação** (verde) — escolha **Cliente** ou **Reversa**.
-3. **Tipo de equipamento** (roxo) — EMTA (HFC), ONT (GPON), Decoder, Smartcard, Chip ou Mesh Wi-Fi.
-4. **Código de barras** (vermelho) — digite ou leia com a câmera.
+1. **Numero do contrato** - clique no campo para colar automaticamente o numero que estiver na area de transferencia.
+2. **Movimentacao** - escolha **Cliente** ou **Reversa**.
+3. **Tipo de equipamento** - EMTA (HFC), ONT (GPON), Decoder, Smartcard, Chip ou Mesh Wi-Fi.
+4. **Codigo de barras** - digite ou leia com a camera.
 
-Cada campo tem uma cor diferente para diferenciar. Os campos da etiqueta e do acesso também têm cores próprias (ver seções abaixo).
+## Funcoes
 
-## Dados da etiqueta (EMTA / ONT)
-
-Na seção **1. Cadastro de equipamento**, abaixo dos 4 campos:
-
-- **Fabricante** e **Modelo** (ciano/verde-água)
-- **DOCSIS** e **Fabricação** (laranja)
-- **S/N** — número de série (rosa)
-- **Input** — alimentação, ex.: 12V — 1.5A (amarelo)
-- **CM MAC** e **EMTA MAC** (azul-claro)
-
-### Carregar foto da etiqueta
-
-O botão **📷 Carregar foto da etiqueta** tem o mesmo tamanho dos outros botões da seção (Salvar e Carregar registro). Ao escolher a foto:
-
-1. A foto aparece logo abaixo dos botões e fica salva junto com o registro.
-2. O app tenta ler a etiqueta sozinho (OCR, pela internet na primeira vez) e preencher: fabricante, modelo, DOCSIS, fabricação, S/N, Input, CM MAC, EMTA MAC, **usuário e senha do painel 192.168.0.1, usuário e senha do Wi-Fi e os SSIDs `CLARO_...` / `NET_...`**. Cada dado é procurado junto do rótulo dele na etiqueta (ex.: a senha do painel é o número de 12 dígitos da linha "Senha" perto de 192.168.0.1 / admin, e a senha do Wi-Fi é o número de 8 dígitos da linha "Senha Wi-Fi") — e não mais o primeiro número que aparecer na etiqueta, que na prática era o S/N ou o MAC. Números com espaço no meio (ex.: `1234 5678 9012`) e senhas na linha de baixo do rótulo também são lidos. Se a etiqueta não trouxer um usuário de Wi-Fi separado, o app usa o SSID 2.4 GHz como usuário.
-3. Depois da leitura o app diz o que encontrou e o que faltou (ex.: "Faltando: senha do Wi-Fi, SSID 5 GHz"). Se faltar algo, toque em **🔁 Tentar ler a etiqueta de novo** — a segunda leitura usa a foto original e costuma pegar o que a primeira não pegou.
-4. O texto lido aparece em "Texto lido da etiqueta (OCR)" para conferência.
-5. Se a leitura não conseguir identificar algum campo, preencha manualmente — a foto continua salva.
-
-**Confira todos os campos antes de salvar.** A leitura automática pode trocar letras por números (ex.: O por 0) na etiqueta. Para a leitura funcionar melhor: fotografe a etiqueta de frente, bem iluminada, sem brilho e com a etiqueta ocupando boa parte da foto.
-
-## Acesso ao equipamento
-
-Na seção **2. Acesso ao equipamento**:
-
-- **Usuário — 192.168.0.1** e **Senha — 192.168.0.1** (índigo). A senha contém **sempre 12 dígitos** — o campo só aceita números e mostra a contagem (ex.: 9/12 dígitos). Se salvar com a senha incompleta, o app avisa.
-- **Usuário da rede Wi-Fi** e **Senha da rede Wi-Fi** (verde). A senha contém **sempre 8 dígitos** — o campo só aceita números e mostra a contagem (ex.: 5/8 dígitos).
-- **SSID 2.4 GHz** e **SSID 5 GHz** (azul). Ambos começam sempre com `CLARO_` ou `NET_` (ex.: `CLARO_2GXXXXXX`, `NET_5GXXXXXX`).
-
-Botões desta seção (lado a lado, mesmo tamanho):
-
-- **Entrega (Reversa)** — registra dia e hora da entrega no registro de Reversa selecionado.
-- **↩ Desfazer** — volta a última alteração (salvar, excluir, entrega, duplicar ou importar).
-
-Nesta seção **não há botão Carregar registro** — ele ficou só na seção de cadastro.
-
-## Registro do dia
-
-Na seção **3. Registro do dia**, a lista mostra contrato, movimentação, equipamento, código, dados da etiqueta, acesso/Wi-Fi, data do registro e data da entrega.
-
-Botões no topo da seção (para o registro selecionado na lista):
-
-- **Entrega (Reversa)** — roxo
-- **↩ Desfazer** — amarelo/ocre
-- **⧉ Duplicar** — verde-água: copia o registro selecionado com nova data, sem a entrega
-- **Excluir selecionado** — vermelho
-
-Na linha de cada registro também há os botões **Carregar**, **Entrega**, **Desfazer** (desfaz a entrega daquele registro), **Duplicar** e **Excluir**.
-
-Na seção de cadastro **não há botão Excluir** — a exclusão é feita na lista, pelo botão da linha ou por "Excluir selecionado".
-
-**Desfazer:** o botão global desfaz a última alteração da lista inteira. O "Desfazer" da linha remove apenas a entrega daquele registro.
-
-## Funções
-
-- **Ler código de barras pela câmera** — botão "📷 Ler código". Usa o recurso nativo do navegador (BarcodeDetector, disponível no Chrome para Android). Se o navegador não tiver esse recurso, ou a câmera não for autorizada, digite o código manualmente no campo 4.
-- **Mira em + (novo na 1.4)** — ao abrir a câmera, um sinal de **+** vermelho aparece no centro da imagem, sobre uma área de mira destacada. **Só é lido o código de barras que estiver na mira**: o app verifica a posição do código detectado e só aceita aquele cujo centro estiver dentro da área central da mira (60% da largura × 38% da altura, centrada no +). Se houver outro código visível fora da mira, ele é ignorado e o app mostra "Codigo fora da mira: centralize o sinal + sobre o codigo de barras para ler." — basta centralizar o + no código desejado.
-- **Reconhecimento automático do tipo** — ao digitar ou ler o código, o app tenta identificar o equipamento e já seleciona o tipo:
-  - Começa com `8955` ou tem 19–20 dígitos (ICCID) → **Chip**
-  - Contém `MESH` → **Mesh Wi-Fi**
-  - Contém `GPON`/`ONT` ou começa com ALCL, HWTC, ZTEG → **ONT (GPON)**
-  - Contém `EMTA`/`HFC`, ou código hexadecimal de 12 caracteres (MAC) → **EMTA (HFC)**
-  - Contém `CARD` ou começa com `SC`, ou 11–12 dígitos → **Smartcard**
-  - Contém `DEC`, ou 14–15 dígitos → **Decoder**
-  - Se não reconhecer, escolha o tipo manualmente no campo 3.
-- **Salvar registro** — grava contrato, movimentação, tipo, código, dados da etiqueta, acesso e foto, com dia e hora do registro.
-- **Carregar registro** — selecione um registro na lista e clique em "Carregar registro", ou use o botão "Carregar" da própria linha, para trazer os dados de volta aos campos.
-- **Buscar** — filtre a lista por contrato, código, S/N, MAC, modelo ou tipo.
+- **Ler codigo de barras pela camera** - botao "Ler codigo". Usa o recurso nativo do navegador (BarcodeDetector, disponivel no Chrome para Android). Se o navegador nao tiver esse recurso, ou a camera nao for autorizada, digite o codigo manualmente no campo 4.
+- **Mira em +** - ao abrir a camera, um sinal de **+ vermelho** aparece no centro da tela, sobre uma area destacada (60% da largura x 38% da altura, no centro). So e lido o codigo de barras cujo centro estiver dentro dessa mira. Se houver outro codigo ao lado fora da mira, ele e ignorado e o app mostra o aviso para centralizar o + sobre o codigo certo.
+- **Reconhecimento automatico do tipo** - ao digitar ou ler o codigo, o app tenta identificar o equipamento e ja seleciona o tipo:
+  - Comeca com `8955` ou tem 19-20 digitos (ICCID) -> **Chip**
+  - Contem `MESH` -> **Mesh Wi-Fi**
+  - Contem `GPON`/`ONT` ou comeca com ALCL, HWTC, ZTEG -> **ONT (GPON)**
+  - Contem `EMTA`/`HFC`, ou codigo hexadecimal de 12 caracteres (MAC) -> **EMTA (HFC)**
+  - Contem `CARD` ou comeca com `SC`, ou 11-12 digitos -> **Smartcard**
+  - Contem `DEC`, ou 14-15 digitos -> **Decoder**
+  - Se nao reconhecer, escolha o tipo manualmente no campo 3.
+- **Salvar registro** - grava contrato, movimentacao, tipo, codigo, dia e hora do registro.
+- **Carregar registro** - selecione um registro na lista e clique em "Carregar registro", ou use o botao "Carregar" da propria linha, para trazer os dados de volta aos campos.
+- **Excluir** - botao "Excluir" na linha ou "Excluir selecionado".
+- **Entrega (Reversa)** - com um registro de **Reversa** selecionado, clique em "Entrega (Reversa)": o app registra o dia e a hora da entrega naquele registro.
+- **Buscar** - filtre a lista por contrato, codigo ou tipo.
 
 ## Importar e exportar
 
-- **Exportar JSON** — baixa `equipamentos.json` com todos os registros (inclui etiqueta, acesso e Wi-Fi; a foto vai como texto, se houver).
-- **Exportar CSV** — baixa `equipamentos.csv` (separador `;`, abre no Excel) com todas as colunas, incluindo fabricante, modelo, DOCSIS, fabricação, S/N, Input, CM MAC, EMTA MAC, usuário/senha do painel, usuário/senha do Wi-Fi e SSIDs.
-- **Exportar PDF** — abre a impressão do navegador; escolha **"Salvar como PDF"**.
-- **Importar JSON/CSV** — botão "Importar JSON/CSV": selecione um arquivo exportado anteriormente. Atenção: a importação substitui a lista atual de registros (pode ser desfeita com Desfazer).
+- **Exportar JSON** - baixa `equipamentos.json` com todos os registros.
+- **Exportar CSV** - baixa `equipamentos.csv` (separador `;`, abre no Excel).
+- **Exportar PDF** - abre a impressao do navegador; escolha **"Salvar como PDF"**.
+- **Importar JSON/CSV** - botao "Importar JSON/CSV": selecione um arquivo exportado anteriormente. Atencao: a importacao substitui a lista atual de registros.
 
 ## Tema
 
-Tema escuro com vermelho Claro, logo ao lado do título "Controle de Equipamentos" e botões coloridos por função (verde salvar, azul carregar, rosa foto, roxo entrega, amarelo desfazer, verde-água duplicar, vermelho excluir, laranja exportar, azul-petróleo importar).
+Tema escuro com vermelho Claro, logo ao lado do titulo "Controle de Equipamentos" e botoes coloridos por funcao (verde salvar, azul carregar, vermelho excluir, roxo entrega, laranja exportar, azul-petroleo importar).
 
-## Rodapé e versões
+## Rodape e versoes
 
-Rodapé fixo do app: "Criado por: Fernando Sato — Versão 1.5 — 06/12/2026 21:46"
+Rodape fixo do app: "Criado por: Fernando Sato - Versão 1.3 - 06/12/2026 22:00"
 
-A cada atualização, a versão sobe +0.1 e a data/hora do rodapé é atualizada.
+A cada atualizacao, a versao sobe +0.1 e a data/hora do rodape e atualizada.
 
-- Versão 1.0 — 28/11/2026 20:37
-- Versão 1.1 — 06/12/2026 21:11
-- Versão 1.2 — 06/12/2026 21:25 — versão HTML avulsa (arquivo único para navegador) com README, distribuída em ZIP.
-- Versão 1.3 — 06/12/2026 21:28 — dados da etiqueta EMTA/ONT (fabricante, modelo, DOCSIS, fabricação, S/N, Input, CM MAC, EMTA MAC), acesso 192.168.0.1 (senha 12 dígitos) e Wi-Fi (senha 8 dígitos, SSID 2.4/5 GHz CLARO_/NET_), foto da etiqueta com leitura automática (OCR), contadores Total / Instalados / Reversas, botões Entrega, Desfazer e Duplicar no registro do dia, botões reorganizados por seção e campos coloridos.
-- Versão 1.4 — 06/12/2026 21:38 — mira em sinal de + no centro da câmera: só lê o código de barras que estiver na mira.
-- Versão 1.5 — 06/12/2026 21:46 — correção da leitura da etiqueta: usuários e senhas agora são procurados junto do rótulo deles (antes a senha pegava o primeiro número da etiqueta, que era o S/N ou o MAC, e os usuários nem eram procurados); números com espaço no meio e senhas na linha de baixo do rótulo; foto pré-processada (contraste) antes do OCR, segunda leitura automática na foto original quando falta algo, aviso dizendo o que foi encontrado e o que faltou, e botão "Tentar ler a etiqueta de novo".
+- Versão 1.0 - 28/11/2026 20:37
+- Versão 1.1 - 06/12/2026 21:11
+- Versão 1.2 - 06/12/2026 21:25 - versao HTML avulsa (arquivo unico para navegador) com README, distribuida em ZIP.
+- Versão 1.3 - 06/12/2026 22:00 - mira em + na leitura pela camera: so le o codigo que estiver na mira. Nenhum campo foi alterado nesta versao.
 
 ## Arquivos deste ZIP
 
-- `index.html` — o app completo
-- `logo.png` — logo da Claro exibida no cabeçalho
-- `README.md` — este arquivo
+- `index.html` - o app completo
+- `logo.png` - logo da Claro exibida no cabecalho
+- `README.md` - este arquivo
