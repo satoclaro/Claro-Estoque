@@ -2,7 +2,7 @@
 
 App em HTML para o controle diario de equipamentos do tecnico de telecom.
 
-**Versão 1.3 - 06/12/2026 22:00**
+**Versão 1.4 - 06/12/2026 22:17**
 Criado por: Fernando Sato
 
 ## Como usar
@@ -32,11 +32,14 @@ Nao precisa instalar nada nem ter servidor. Os registros ficam salvos no proprio
   - Contem `CARD` ou comeca com `SC`, ou 11-12 digitos -> **Smartcard**
   - Contem `DEC`, ou 14-15 digitos -> **Decoder**
   - Se nao reconhecer, escolha o tipo manualmente no campo 3.
-- **Salvar registro** - grava contrato, movimentacao, tipo, codigo, dia e hora do registro.
-- **Carregar registro** - selecione um registro na lista e clique em "Carregar registro", ou use o botao "Carregar" da propria linha, para trazer os dados de volta aos campos.
-- **Excluir** - botao "Excluir" na linha ou "Excluir selecionado".
-- **Entrega (Reversa)** - com um registro de **Reversa** selecionado, clique em "Entrega (Reversa)": o app registra o dia e a hora da entrega naquele registro.
+- **Salvar registro** - grava contrato, movimentacao, tipo, codigo, dia e hora do registro. Nao pede confirmacao: clicou, salvou.
+- **Registros salvos** - aparecem em lista, um por um, com cada informacao em sua propria linha (contrato, movimentacao, equipamento, codigo de barras, dia/hora do registro e, na Reversa, a entrega).
+- **Carregar registro** - basta **clicar no registro** na lista para trazer os dados de volta aos 4 campos. Nao tem mais bolinha (radio) para selecionar.
+- **Duplicar** - botao "Duplicar" dentro de cada registro: cria uma copia com dia e hora novos (e sem entrega registrada).
+- **Excluir** - botao "Excluir" dentro de cada registro.
+- **Entrega (Reversa)** - registros de **Reversa** tem o botao **"Entrega"** dentro do proprio registro: ao clicar, o app registra o dia e a hora da entrega naquele registro. Registros de Cliente nao mostram esse botao.
 - **Buscar** - filtre a lista por contrato, codigo ou tipo.
+- O botao **"Ler codigo"** fica logo **abaixo do campo 4** (codigo de barras), em largura cheia. Os botoes "Carregar registro" e "Excluir selecionado" e o texto de ajuda abaixo do "Ler codigo" foram removidos - na area do formulario ficou somente o **"Salvar registro"**.
 
 ## Importar e exportar
 
@@ -47,11 +50,11 @@ Nao precisa instalar nada nem ter servidor. Os registros ficam salvos no proprio
 
 ## Tema
 
-Tema escuro com vermelho Claro, logo ao lado do titulo "Controle de Equipamentos" e botoes coloridos por funcao (verde salvar, azul carregar, vermelho excluir, roxo entrega, laranja exportar, azul-petroleo importar).
+Tema escuro com vermelho Claro, logo ao lado do titulo "Controle de Equipamentos" e botoes coloridos por funcao (verde salvar, vermelho ler codigo/excluir, roxo entrega, azul-petroleo duplicar/importar, laranja exportar).
 
 ## Rodape e versoes
 
-Rodape fixo do app: "Criado por: Fernando Sato - Versão 1.3 - 06/12/2026 22:00"
+Rodape fixo do app: "Criado por: Fernando Sato - Versão 1.4 - 06/12/2026 22:17"
 
 A cada atualizacao, a versao sobe +0.1 e a data/hora do rodape e atualizada.
 
@@ -59,6 +62,7 @@ A cada atualizacao, a versao sobe +0.1 e a data/hora do rodape e atualizada.
 - Versão 1.1 - 06/12/2026 21:11
 - Versão 1.2 - 06/12/2026 21:25 - versao HTML avulsa (arquivo unico para navegador) com README, distribuida em ZIP.
 - Versão 1.3 - 06/12/2026 22:00 - mira em + na leitura pela camera: so le o codigo que estiver na mira. Nenhum campo foi alterado nesta versao.
+- Versão 1.4 - 06/12/2026 22:17 - salvar sem confirmacao; registros em lista com quebra de linha, carregados so com um clique (sem bolinha/radio); botao Entrega dentro de cada registro de Reversa e novo botao Duplicar; texto abaixo do "Ler codigo" removido; botoes "Carregar registro" e "Excluir selecionado" removidos (no formulario ficou so o "Salvar registro"); botao "Ler codigo" movido para logo abaixo do campo 4. Nenhum campo foi alterado nesta versao.
 
 ## Arquivos deste ZIP
 
