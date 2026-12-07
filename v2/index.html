@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controle de Equipamentos - Claro</title>
+<style>
+:root{--red:#e30613;--red2:#b00510;--bg:#121212;--card:#1e1e1e;--line:#333;--txt:#f5f5f5;--mut:#aaa}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--txt)}
+header{display:flex;align-items:center;gap:14px;padding:16px 20px;background:linear-gradient(90deg,#1a1a1a,#2a0507);border-bottom:3px solid var(--red)}
+header img{width:58px;height:58px;border-radius:50%;object-fit:cover;background:#fff}
+h1{margin:0;font-size:24px}header p{margin:4px 0 0;color:var(--mut);font-size:13px}
+main{max-width:980px;margin:0 auto;padding:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+label{display:block;font-weight:bold;margin:14px 0 6px;font-size:14px}
+input,select{width:100%;padding:12px;border-radius:8px;border:1px solid #444;background:#0f0f0f;color:#fff;font-size:16px}
+.hint{font-size:12px;color:var(--mut);margin-top:5px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.btn{border:0;border-radius:8px;padding:11px 14px;color:#fff;font-weight:bold;cursor:pointer;font-size:14px}
+.save{background:#16a34a}.scan{background:var(--red)}.load{background:#2563eb}.del{background:#dc2626}.deliv{background:#7c3aed}.exp{background:#ea580c}.imp{background:#0891b2}.ghost{background:#374151}
+.btn:hover{filter:brightness(1.15)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{color:#ffb3b8} .badge{background:var(--red);color:#fff;padding:2px 7px;border-radius:20px;font-size:11px}
+footer{position:sticky;bottom:0;background:#0a0a0a;border-top:2px solid var(--red);text-align:center;padding:12px;font-size:13px}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9;padding:20px;text-align:center}
+#modal video{width:100%;max-width:520px;border:2px solid var(--red);border-radius:12px}
+@media print{header,.no-print,footer{position:static}body{background:#fff;color:#000}.card{border:1px solid #999;background:#fff}input,select{background:#fff;color:#000}}
+</style></head><body>
+<header><img src="logo.png" alt="Claro"><div><h1>Controle de Equipamentos</h1><p>Uso diário do técnico de telecom - Claro</p></div></header>
+<main>
+<section class="card">
+<label for="contrato">1. Número do contrato (clique no campo para colar da área de transferência)</label>
+<input id="contrato" placeholder="Clique para colar o contrato" autocomplete="off">
+<label for="movimento">2. Tipo de movimentação</label>
+<select id="movimento"><option>Cliente</option><option>Reversa</option></select>
+<label for="tipo">3. Tipo de equipamento</label>
+<select id="tipo"><option value="">Selecione ou leia o código</option><option>EMTA (HFC)</option><option>ONT (GPON)</option><option>Decoder</option><option>Smartcard</option><option>Chip</option><option>Mesh Wi-Fi</option></select>
+<label for="barcode">4. Código de barras</label>
+<div class="row"><input id="barcode" placeholder="Digite ou leia o código" autocomplete="off"><button class="btn scan" id="btnScan" type="button">📷 Ler código</button></div>
+<p class="hint">O tipo de equipamento é reconhecido automaticamente ao digitar/ler o código, quando o padrão é identificado. Você pode corrigir manualmente no campo 3.</p>
+<div class="row" style="margin-top:16px">
+<button class="btn save" id="btnSave">Salvar registro</button>
+<button class="btn load" id="btnLoad">Carregar registro</button>
+<button class="btn del" id="btnDelete">Excluir selecionado</button>
+<button class="btn deliv" id="btnDeliver">Entrega (Reversa)</button>
+</div>
+</section>
+<section class="card no-print">
+<label>Importar / Exportar</label>
+<div class="row">
+<button class="btn exp" id="expJson">Exportar JSON</button>
+<button class="btn exp" id="expCsv">Exportar CSV</button>
+<button class="btn exp" id="expPdf">Exportar PDF</button>
+<label class="btn imp" style="text-align:center;margin:0">Importar JSON/CSV<input id="fileImp" type="file" accept=".json,.csv" hidden></label>
+</div><p class="hint">PDF: abre a impressão do navegador - escolha "Salvar como PDF". Os dados ficam salvos neste navegador (localStorage).</p>
+</section>
+<section class="card"><h2 style="margin-top:0">Registros</h2>
+<input id="busca" placeholder="Buscar por contrato, código ou tipo...">
+<div style="overflow:auto;margin-top:12px"><table><thead><tr><th></th><th>Contrato</th><th>Mov.</th><th>Equipamento</th><th>Código</th><th>Registro</th><th>Entrega</th><th>Ações</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<p id="empty">Nenhum registro ainda.</p></section>
+</main>
+<footer>Criado por: Fernando Sato - Versão 1.2 - 06/12/2026 21:25</footer>
+<div id="modal"><h2>Ler código de barras</h2><video id="video" playsinline></video><p id="scanMsg">Aponte a câmera para o código de barras.</p><button class="btn ghost" id="btnCloseScan">Fechar</button></div>
+
+<script>
+const KEY='controleEquipamentosV12';
+let regs=JSON.parse(localStorage.getItem(KEY)||'[]'); let selId=null; let stream=null;
+const $=id=>document.getElementById(id);
+const now=()=>new Date().toLocaleString('pt-BR');
+function saveLS(){localStorage.setItem(KEY,JSON.stringify(regs))}
+function detect(code){
+ const c=(code||'').replace(/\s/g,'').toUpperCase();
+ if(!c)return '';
+ if(/^8955/.test(c)||/^\d{19,20}$/.test(c)||c.includes('ICCID'))return 'Chip';
+ if(c.includes('MESH'))return 'Mesh Wi-Fi';
+ if(c.includes('GPON')||c.includes('ONT')||/^(ALCL|HWTC|ZTEG|GPON)/.test(c))return 'ONT (GPON)';
+ if(c.includes('EMTA')||c.includes('HFC'))return 'EMTA (HFC)';
+ if(c.includes('CARD')||/^SC/.test(c))return 'Smartcard';
+ if(c.includes('DEC'))return 'Decoder';
+ if(/^[0-9A-F]{12}$/.test(c))return 'EMTA (HFC)';
+ if(/^\d{14,15}$/.test(c))return 'Decoder';
+ if(/^\d{11,12}$/.test(c))return 'Smartcard';
+ return '';
+}
+$('barcode').addEventListener('input',e=>{const t=detect(e.target.value); if(t)$('tipo').value=t;});
+$('contrato').addEventListener('click',async()=>{try{const t=await navigator.clipboard.readText(); if(t)$('contrato').value=t.trim();}catch(e){$('contrato').focus();}});
+function render(){
+ const q=($('busca').value||'').toLowerCase();
+ const list=regs.filter(r=>!q||JSON.stringify(r).toLowerCase().includes(q));
+ $('empty').style.display=list.length?'none':'block';
+ $('tbody').innerHTML=list.map(r=>`<tr><td><input type="radio" name="sel" ${selId===r.id?'checked':''} onchange="selId=${r.id}"></td><td>${r.contrato}</td><td><span class="badge">${r.movimento}</span></td><td>${r.tipo}</td><td>${r.barcode}</td><td>${r.criadoEm||''}</td><td>${r.entregaEm||'-'}</td><td><button class="btn load" onclick="loadReg(${r.id})">Carregar</button> <button class="btn del" onclick="delReg(${r.id})">Excluir</button></td></tr>`).join('');
+}
+$('busca').addEventListener('input',render);
+$('btnSave').onclick=()=>{
+ const r={id:Date.now(),contrato:$('contrato').value.trim(),movimento:$('movimento').value,tipo:$('tipo').value,barcode:$('barcode').value.trim(),criadoEm:now(),entregaEm:''};
+ if(!r.contrato||!r.tipo||!r.barcode){alert('Preencha contrato, tipo de equipamento e codigo de barras.');return;}
+ regs.unshift(r); selId=r.id; saveLS(); render(); alert('Registro salvo.');
+};
+window.loadReg=id=>{const r=regs.find(x=>x.id===id); if(!r)return; selId=id; $('contrato').value=r.contrato; $('movimento').value=r.movimento; $('tipo').value=r.tipo; $('barcode').value=r.barcode; render(); window.scrollTo({top:0,behavior:'smooth'});};
+$('btnLoad').onclick=()=>{if(selId==null){alert('Selecione um registro na lista.');return;} loadReg(selId);};
+window.delReg=id=>{if(confirm('Excluir este registro?')){regs=regs.filter(x=>x.id!==id); if(selId===id)selId=null; saveLS(); render();}};
+$('btnDelete').onclick=()=>{if(selId==null){alert('Selecione um registro na lista.');return;} delReg(selId);};
+$('btnDeliver').onclick=()=>{
+ const r=regs.find(x=>x.id===selId);
+ if(!r){alert('Selecione um registro de Reversa na lista.');return;}
+ if(r.movimento!=='Reversa'){alert('Entrega so se aplica a registros de Reversa.');return;}
+ r.entregaEm=now(); saveLS(); render(); alert('Entrega registrada: '+r.entregaEm);
+};
+function download(name,content,type){const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([content],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),500);}
+$('expJson').onclick=()=>download('equipamentos.json',JSON.stringify(regs,null,2),'application/json');
+$('expCsv').onclick=()=>{const h=['contrato','movimento','tipo','barcode','criadoEm','entregaEm']; const csv=[h.join(';')].concat(regs.map(r=>h.map(k=>'"'+String(r[k]||'').replace(/"/g,'""')+'"').join(';'))).join('\n'); download('equipamentos.csv','\ufeff'+csv,'text/csv');};
+$('expPdf').onclick=()=>window.print();
+$('fileImp').onchange=async e=>{
+ const f=e.target.files[0]; if(!f)return; const txt=await f.text();
+ try{
+  if(f.name.toLowerCase().endsWith('.json')){const data=JSON.parse(txt); regs=Array.isArray(data)?data:[];}
+  else{const lines=txt.replace(/^\ufeff/,'').split(/\r?\n/).filter(Boolean); const head=lines.shift().split(';').map(s=>s.replace(/"/g,'').trim()); regs=lines.map((ln,i)=>{const vals=ln.split(';').map(s=>s.replace(/^"|"$/g,'')); const o={id:Date.now()+i,entregaEm:''}; head.forEach((h,j)=>o[h]=vals[j]||''); return o;});}
+  saveLS(); render(); alert('Importacao concluida.');
+ }catch(err){alert('Nao foi possivel importar o arquivo.');}
+ e.target.value='';
+};
+// Camera / BarcodeDetector
+$('btnScan').onclick=async()=>{
+ $('modal').style.display='block';
+ if(!('BarcodeDetector' in window)){$('scanMsg').textContent='Este navegador nao tem leitura automatica (BarcodeDetector). Use Chrome no Android ou digite o codigo manualmente.'; return;}
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+  $('video').srcObject=stream; await $('video').play();
+  const det=new BarcodeDetector({formats:['code_128','code_39','ean_13','ean_8','qr_code','itf','upc_a','upc_e']});
+  const tick=async()=>{ if(!stream)return; try{const codes=await det.detect($('video')); if(codes.length){$('barcode').value=codes[0].rawValue; const t=detect(codes[0].rawValue); if(t)$('tipo').value=t; closeScan(); return;}}catch(e){} requestAnimationFrame(tick); };
+  tick();
+ }catch(e){$('scanMsg').textContent='Camera nao autorizada ou indisponivel. Verifique a permissao e tente de novo, ou digite o codigo.';}
+};
+function closeScan(){if(stream){stream.getTracks().forEach(t=>t.stop()); stream=null;} $('modal').style.display='none';}
+$('btnCloseScan').onclick=closeScan;
+render();
+</script></body></html>
