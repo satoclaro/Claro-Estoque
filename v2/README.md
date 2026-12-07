@@ -2,7 +2,7 @@
 
 App em HTML para o controle diario de equipamentos do tecnico de telecom.
 
-**Versão 1.7 - 07/12/2026 00:34**
+**Versão 1.8 - 07/12/2026 01:23**
 Criado por: Fernando Sato
 
 ## Como usar
@@ -42,11 +42,15 @@ O cabecalho segue o visual das fotos de referencia: logo da Claro a esquerda, ti
 
 ## Registros
 
-- **Contadores mantidos** - na secao Registros continuam os **3 contadores**: **Total de equipamentos** (azul), **Instalados** (verde, registros de Cliente) e **Reversas** (vermelho), cada um com sua cor no fundo, na borda e no numero, atualizados automaticamente.
-- **Busca** - campo "Buscar contrato, código de barras ou tipo..." para filtrar a lista.
-- **Filtros em botoes** - **Todos** (vermelho quando ativo), **Cliente**, **Reversa** e **Entregas pendentes** (somente reversas ainda sem entrega).
+- **Contadores que sao botoes de filtro** - na secao Registros, os antigos contadores viraram **5 botoes de filtro** clicaveis, cada um com sua cor no fundo, na borda e no numero, atualizados automaticamente. Toque em um deles para filtrar a lista; o botao ativo fica destacado com contorno branco:
+  - **Total de equipamentos** (azul) - mostra todos os registros;
+  - **Instalados** (verde) - somente registros de Cliente;
+  - **Reversas** (vermelho) - somente registros de Reversa;
+  - **Pendentes** (laranja) - somente reversas ainda sem entrega;
+  - **Entregues** (roxo) - somente reversas ja entregues (com dia e hora de entrega).
+- **Busca** - campo "Buscar contrato, código de barras ou tipo..." para filtrar a lista. Os antigos botoes de filtro duplicados abaixo da busca (Todos / Cliente / Reversa / Entregas pendentes) foram removidos: agora so os 5 botoes acima filtram.
 - **Cartoes de registro** - cada registro aparece em um cartao no visual das fotos de referencia:
-  - selos no topo do cartao: o **tipo de equipamento** (azul), **Cliente** (azul) ou **Reversa** (laranja) e, na reversa ainda nao entregue, **Entrega pendente**;
+  - selos no topo do cartao: o **tipo de equipamento** (azul), **Cliente** (azul) ou **Reversa** (laranja) e, na reversa, **Entrega pendente** ou **Entregue**;
   - titulo grande **"Contrato"** seguido do numero;
   - codigo de barras em sua propria linha;
   - linha "Registrado em" com dia e hora do registro e, na Reversa, a linha da entrega (pendente ou com dia e hora).
@@ -70,7 +74,7 @@ Tema escuro com vermelho Claro, logo ao lado do titulo "Controle de Equipamentos
 
 ## Rodape e versoes
 
-Rodape fixo do app: "Criado por: Fernando Sato - Versão 1.7 - 07/12/2026 00:34"
+Rodape fixo do app: "Criado por: Fernando Sato - Versão 1.8 - 07/12/2026 01:23"
 
 A cada atualizacao, a versao sobe +0.1 e a data/hora do rodape e atualizada.
 
@@ -82,6 +86,7 @@ A cada atualizacao, a versao sobe +0.1 e a data/hora do rodape e atualizada.
 - Versão 1.5 - 06/12/2026 22:49 - contadores Total de equipamentos / Instalados / Reversas no topo da secao Registros; campo 2 virou dois botoes Cliente / Reversa no lugar do dropdown.
 - Versão 1.6 - 06/12/2026 22:58 - cores diferentes nos 3 contadores da secao Registros: Total de equipamentos em azul, Instalados em verde e Reversas em vermelho.
 - Versão 1.7 - 07/12/2026 00:34 - novo visual copiado das fotos de referencia: topo com a quantidade de equipamentos de hoje no canto superior direito; formulario sem textos abaixo dos campos; tipo de equipamento por botoes (chips) no lugar do dropdown; secao Importar e exportar com 4 botoes coloridos; registros em cartoes com selos, busca e filtros Todos / Cliente / Reversa / Entregas pendentes e botoes Carregar / Entrega / Duplicar / Excluir. Mantidos os 3 contadores Total / Instalados / Reversas e todas as regras anteriores. Nenhum campo foi alterado nesta versao.
+- Versão 1.8 - 07/12/2026 01:23 - os 3 contadores da secao Registros (Total, Instalados e Reversas) viraram botoes de filtro; acrescentados o 4o botao de filtro Pendentes (laranja, reversas sem entrega) e o 5o botao Entregues (roxo, reversas ja entregues); removidos os botoes de filtro duplicados abaixo do campo de busca. Nenhum campo foi alterado nesta versao.
 
 ## Arquivos deste ZIP
 

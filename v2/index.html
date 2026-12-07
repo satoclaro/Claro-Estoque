@@ -31,15 +31,18 @@ input,select{width:100%;padding:12px;border-radius:8px;border:1px solid #444;bac
 .imp2{background:#f59e0b;color:#111;display:block}
 .expj{background:#7c3aed}.expc{background:#059669}.expp{background:var(--red)}
 .counters{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
+.counter{cursor:pointer;font-family:inherit;width:auto}
+.counter:hover{filter:brightness(1.3)}
+.counter.active{box-shadow:0 0 0 2px #fff,0 0 12px rgba(255,255,255,.25);filter:brightness(1.35)}
 .counter{flex:1;min-width:90px;background:#171717;border:1px solid var(--line);border-radius:10px;padding:12px 8px;text-align:center}
 .counter span{display:block;font-size:26px;font-weight:bold;line-height:1.1}
 .counter small{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
 .counter-total{background:#172554;border:2px solid #2563eb}.counter-total span{color:#60a5fa}.counter-total small{color:#93c5fd}
 .counter-inst{background:#052e16;border:2px solid #16a34a}.counter-inst span{color:#4ade80}.counter-inst small{color:#86efac}
 .counter-rev{background:#450a0a;border:2px solid #e30613}.counter-rev span{color:#f87171}.counter-rev small{color:#fca5a5}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.filter-btn{padding:9px 16px;border-radius:999px;border:1px solid #444;background:#171717;color:#ddd;font-weight:bold;cursor:pointer;font-size:14px}
-.filter-btn.active{background:var(--red);border-color:var(--red);color:#fff}
+.counter-pend{background:#451a03;border:2px solid #f59e0b}.counter-pend span{color:#fbbf24}.counter-pend small{color:#fcd34d}
+.counter-entr{background:#2e1065;border:2px solid #7c3aed}.counter-entr span{color:#c4b5fd}.counter-entr small{color:#ddd6fe}
+.badge-entregue{background:#052e16;color:#86efac;border:1px solid #16a34a}
 .reg{background:#171717;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer;line-height:1.55;font-size:14px;word-break:break-word}
 .reg:hover{border-color:var(--red)}
 .reg.sel{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
@@ -105,22 +108,18 @@ footer{position:sticky;bottom:0;background:#0a0a0a;border-top:2px solid var(--re
 </div>
 </section>
 <section class="card"><h2 style="margin-top:0">Registros</h2>
-<div class="counters">
-<div class="counter counter-total"><span id="cntTotal">0</span><small>Total de equipamentos</small></div>
-<div class="counter counter-inst"><span id="cntInstalados">0</span><small>Instalados</small></div>
-<div class="counter counter-rev"><span id="cntReversas">0</span><small>Reversas</small></div>
+<div class="counters" id="counters">
+<button class="counter counter-total active" type="button" data-filtro="Todos"><span id="cntTotal">0</span><small>Total de equipamentos</small></button>
+<button class="counter counter-inst" type="button" data-filtro="Cliente"><span id="cntInstalados">0</span><small>Instalados</small></button>
+<button class="counter counter-rev" type="button" data-filtro="Reversa"><span id="cntReversas">0</span><small>Reversas</small></button>
+<button class="counter counter-pend" type="button" data-filtro="Pendentes"><span id="cntPendentes">0</span><small>Pendentes</small></button>
+<button class="counter counter-entr" type="button" data-filtro="Entregues"><span id="cntEntregues">0</span><small>Entregues</small></button>
 </div>
 <input id="busca" placeholder="Buscar contrato, código de barras ou tipo..." style="margin-top:10px">
-<div class="filters" id="filters">
-<button class="filter-btn active" type="button" data-filtro="Todos">Todos</button>
-<button class="filter-btn" type="button" data-filtro="Cliente">Cliente</button>
-<button class="filter-btn" type="button" data-filtro="Reversa">Reversa</button>
-<button class="filter-btn" type="button" data-filtro="Entregas pendentes">Entregas pendentes</button>
-</div>
 <div id="lista" style="margin-top:12px"></div>
 <p id="empty">Nenhum registro ainda.</p></section>
 </main>
-<footer>Criado por: Fernando Sato - Versão 1.7 - 07/12/2026 00:34</footer>
+<footer>Criado por: Fernando Sato - Versão 1.8 - 07/12/2026 01:23</footer>
 <div id="modal"><h2>Ler código de barras</h2><div class="scan-wrap"><video id="video" playsinline></video><div class="aim-box"></div><div class="aim-plus"></div></div><p id="scanMsg">Centralize o sinal de + sobre o código de barras. Só o código que estiver na mira será lido.</p><button class="btn ghost" id="btnCloseScan">Fechar</button></div>
 
 <script>
@@ -157,14 +156,17 @@ $('contrato').addEventListener('click',async()=>{try{const t=await navigator.cli
 function matchFilter(r){
  if(filterSel==='Cliente')return r.movimento==='Cliente';
  if(filterSel==='Reversa')return r.movimento==='Reversa';
- if(filterSel==='Entregas pendentes')return r.movimento==='Reversa'&&!r.entregaEm;
+ if(filterSel==='Pendentes')return r.movimento==='Reversa'&&!r.entregaEm;
+ if(filterSel==='Entregues')return r.movimento==='Reversa'&&!!r.entregaEm;
  return true;
 }
-document.querySelectorAll('#filters .filter-btn').forEach(b=>{b.onclick=()=>{filterSel=b.dataset.filtro; document.querySelectorAll('#filters .filter-btn').forEach(x=>x.classList.toggle('active',x===b)); render();};});
+document.querySelectorAll('#counters .counter').forEach(b=>{b.onclick=()=>{filterSel=b.dataset.filtro; document.querySelectorAll('#counters .counter').forEach(x=>x.classList.toggle('active',x===b)); render();};});
 function render(){
  $('cntTotal').textContent=regs.length;
  $('cntInstalados').textContent=regs.filter(r=>r.movimento==='Cliente').length;
  $('cntReversas').textContent=regs.filter(r=>r.movimento==='Reversa').length;
+ $('cntPendentes').textContent=regs.filter(r=>r.movimento==='Reversa'&&!r.entregaEm).length;
+ $('cntEntregues').textContent=regs.filter(r=>r.movimento==='Reversa'&&!!r.entregaEm).length;
  const hoje=new Date().toLocaleDateString('pt-BR');
  $('cntHoje').textContent=regs.filter(r=>String(r.criadoEm||'').startsWith(hoje)).length;
  const q=($('busca').value||'').toLowerCase();
@@ -172,7 +174,7 @@ function render(){
  $('empty').style.display=list.length?'none':'block';
  $('empty').textContent=regs.length?'Nenhum registro encontrado para esta busca ou filtro.':'Nenhum registro ainda.';
  $('lista').innerHTML=list.map(r=>`<div class="reg${selId===r.id?' sel':''}" onclick="loadReg(${r.id})">
-<div class="reg-badges"><span class="pill badge-tipo">${esc(r.tipo)}</span>${r.movimento==='Reversa'?`<span class="pill badge-reversa">Reversa</span>${!r.entregaEm?`<span class="pill badge-pend">Entrega pendente</span>`:''}`:`<span class="pill badge-cliente">Cliente</span>`}</div>
+<div class="reg-badges"><span class="pill badge-tipo">${esc(r.tipo)}</span>${r.movimento==='Reversa'?`<span class="pill badge-reversa">Reversa</span>${!r.entregaEm?`<span class="pill badge-pend">Entrega pendente</span>`:`<span class="pill badge-entregue">Entregue</span>`}`:`<span class="pill badge-cliente">Cliente</span>`}</div>
 <div class="reg-title">Contrato ${esc(r.contrato)}</div>
 <div class="reg-code">${esc(r.barcode)}</div>
 <div class="reg-meta">Registrado em ${esc(r.criadoEm||'')}</div>
