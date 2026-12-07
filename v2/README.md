@@ -2,7 +2,7 @@
 
 App em HTML para o controle diario de equipamentos do tecnico de telecom.
 
-**Versão 1.5 - 06/12/2026 22:49**
+**Versão 1.6 - 06/12/2026 22:58**
 Criado por: Fernando Sato
 
 ## Como usar
@@ -33,7 +33,7 @@ Nao precisa instalar nada nem ter servidor. Os registros ficam salvos no proprio
   - Contem `DEC`, ou 14-15 digitos -> **Decoder**
   - Se nao reconhecer, escolha o tipo manualmente no campo 3.
 - **Salvar registro** - grava contrato, movimentacao, tipo, codigo, dia e hora do registro. Nao pede confirmacao: clicou, salvou.
-- **Contadores na secao Registros** - no topo da secao aparecem **Total de equipamentos**, **Instalados** (registros de Cliente) e **Reversas** (registros de Reversa), atualizados automaticamente a cada salvar, duplicar, excluir ou importar.
+- **Contadores na secao Registros** - no topo da secao aparecem **Total de equipamentos**, **Instalados** (registros de Cliente) e **Reversas** (registros de Reversa), atualizados automaticamente a cada salvar, duplicar, excluir ou importar. Cada contador tem uma cor diferente: **Total de equipamentos em azul**, **Instalados em verde** e **Reversas em vermelho** (fundo, borda e numero coloridos).
 - **Sem rotulo Movimentacao nos registros** - nos registros salvos nao aparece mais o rotulo "Movimentacao" nem a palavra "Instalado". So aparece a etiqueta **Reversa**, e somente nos registros de Reversa. Registros de Cliente nao mostram etiqueta de movimentacao.
 - **Registros salvos** - aparecem em lista, um por um, com cada informacao em sua propria linha (contrato, equipamento, codigo de barras, dia/hora do registro e, na Reversa, a etiqueta Reversa e a entrega).
 - **Carregar registro** - basta **clicar no registro** na lista para trazer os dados de volta aos 4 campos. Nao tem mais bolinha (radio) para selecionar.
@@ -56,7 +56,7 @@ Tema escuro com vermelho Claro, logo ao lado do titulo "Controle de Equipamentos
 
 ## Rodape e versoes
 
-Rodape fixo do app: "Criado por: Fernando Sato - Versão 1.5 - 06/12/2026 22:49"
+Rodape fixo do app: "Criado por: Fernando Sato - Versão 1.6 - 06/12/2026 22:58"
 
 A cada atualizacao, a versao sobe +0.1 e a data/hora do rodape e atualizada.
 
@@ -72,3 +72,4 @@ A cada atualizacao, a versao sobe +0.1 e a data/hora do rodape e atualizada.
 - `logo.png` - logo da Claro exibida no cabecalho
 - `README.md` - este arquivo
 - Versão 1.5 - 06/12/2026 22:49 - contadores Total de equipamentos / Instalados / Reversas no topo da secao Registros; rotulo "Movimentacao" removido dos registros salvos (so aparece a etiqueta Reversa, e so na Reversa; nada de "Instalado" nos registros de Cliente); campo 2 virou dois botoes Cliente / Reversa no lugar do dropdown. Nenhum outro campo foi alterado nesta versao.
+- Versão 1.6 - 06/12/2026 22:58 - cores diferentes nos 3 contadores da secao Registros: Total de equipamentos em azul, Instalados em verde e Reversas em vermelho. Nenhum outro campo foi alterado nesta versao.

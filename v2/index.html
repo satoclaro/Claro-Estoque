@@ -33,6 +33,9 @@ th{color:#ffb3b8} .badge{background:var(--red);color:#fff;padding:2px 7px;border
 .counter{flex:1;min-width:90px;background:#171717;border:1px solid var(--line);border-radius:10px;padding:12px 8px;text-align:center}
 .counter span{display:block;font-size:26px;font-weight:bold;line-height:1.1}
 .counter small{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.counter-total{background:#172554;border:2px solid #2563eb}.counter-total span{color:#60a5fa}.counter-total small{color:#93c5fd}
+.counter-inst{background:#052e16;border:2px solid #16a34a}.counter-inst span{color:#4ade80}.counter-inst small{color:#86efac}
+.counter-rev{background:#450a0a;border:2px solid #e30613}.counter-rev span{color:#f87171}.counter-rev small{color:#fca5a5}
 footer{position:sticky;bottom:0;background:#0a0a0a;border-top:2px solid var(--red);text-align:center;padding:12px;font-size:13px}
 #modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9;padding:20px;text-align:center}
 .scan-wrap{position:relative;width:100%;max-width:520px;margin:0 auto}
@@ -74,15 +77,15 @@ footer{position:sticky;bottom:0;background:#0a0a0a;border-top:2px solid var(--re
 </section>
 <section class="card"><h2 style="margin-top:0">Registros</h2>
 <div class="counters">
-<div class="counter"><span id="cntTotal">0</span><small>Total de equipamentos</small></div>
-<div class="counter"><span id="cntInstalados">0</span><small>Instalados</small></div>
-<div class="counter"><span id="cntReversas">0</span><small>Reversas</small></div>
+<div class="counter counter-total"><span id="cntTotal">0</span><small>Total de equipamentos</small></div>
+<div class="counter counter-inst"><span id="cntInstalados">0</span><small>Instalados</small></div>
+<div class="counter counter-rev"><span id="cntReversas">0</span><small>Reversas</small></div>
 </div>
 <input id="busca" placeholder="Buscar por contrato, código ou tipo...">
 <div id="lista" style="margin-top:12px"></div>
 <p id="empty">Nenhum registro ainda.</p></section>
 </main>
-<footer>Criado por: Fernando Sato - Versão 1.5 - 06/12/2026 22:49</footer>
+<footer>Criado por: Fernando Sato - Versão 1.6 - 06/12/2026 22:58</footer>
 <div id="modal"><h2>Ler código de barras</h2><div class="scan-wrap"><video id="video" playsinline></video><div class="aim-box"></div><div class="aim-plus"></div></div><p id="scanMsg">Centralize o sinal de + sobre o código de barras. Só o código que estiver na mira será lido.</p><button class="btn ghost" id="btnCloseScan">Fechar</button></div>
 
 <script>
