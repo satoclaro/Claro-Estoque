@@ -25,6 +25,14 @@ th{color:#ffb3b8} .badge{background:var(--red);color:#fff;padding:2px 7px;border
 .reg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .reg-actions .btn{flex:1;padding:9px 10px;font-size:13px}
 .dup{background:#0891b2}
+.mov-toggle{display:flex;gap:10px;margin:2px 0 4px}
+.mov-btn{flex:1;padding:13px;border-radius:8px;border:2px solid #444;background:#0f0f0f;color:#fff;font-weight:bold;cursor:pointer;font-size:16px}
+.mov-btn.active-cliente{background:#16a34a;border-color:#16a34a}
+.mov-btn.active-reversa{background:var(--red);border-color:var(--red)}
+.counters{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
+.counter{flex:1;min-width:90px;background:#171717;border:1px solid var(--line);border-radius:10px;padding:12px 8px;text-align:center}
+.counter span{display:block;font-size:26px;font-weight:bold;line-height:1.1}
+.counter small{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
 footer{position:sticky;bottom:0;background:#0a0a0a;border-top:2px solid var(--red);text-align:center;padding:12px;font-size:13px}
 #modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9;padding:20px;text-align:center}
 .scan-wrap{position:relative;width:100%;max-width:520px;margin:0 auto}
@@ -41,8 +49,11 @@ footer{position:sticky;bottom:0;background:#0a0a0a;border-top:2px solid var(--re
 <section class="card">
 <label for="contrato">1. Número do contrato (clique no campo para colar da área de transferência)</label>
 <input id="contrato" placeholder="Clique para colar o contrato" autocomplete="off">
-<label for="movimento">2. Tipo de movimentação</label>
-<select id="movimento"><option>Cliente</option><option>Reversa</option></select>
+<label>2. Tipo de movimentação</label>
+<div class="mov-toggle">
+<button class="mov-btn active-cliente" id="btnMovCliente" type="button">Cliente</button>
+<button class="mov-btn" id="btnMovReversa" type="button">Reversa</button>
+</div>
 <label for="tipo">3. Tipo de equipamento</label>
 <select id="tipo"><option value="">Selecione ou leia o código</option><option>EMTA (HFC)</option><option>ONT (GPON)</option><option>Decoder</option><option>Smartcard</option><option>Chip</option><option>Mesh Wi-Fi</option></select>
 <label for="barcode">4. Código de barras</label>
@@ -62,15 +73,21 @@ footer{position:sticky;bottom:0;background:#0a0a0a;border-top:2px solid var(--re
 </div><p class="hint">PDF: abre a impressão do navegador - escolha "Salvar como PDF". Os dados ficam salvos neste navegador (localStorage).</p>
 </section>
 <section class="card"><h2 style="margin-top:0">Registros</h2>
+<div class="counters">
+<div class="counter"><span id="cntTotal">0</span><small>Total de equipamentos</small></div>
+<div class="counter"><span id="cntInstalados">0</span><small>Instalados</small></div>
+<div class="counter"><span id="cntReversas">0</span><small>Reversas</small></div>
+</div>
 <input id="busca" placeholder="Buscar por contrato, código ou tipo...">
 <div id="lista" style="margin-top:12px"></div>
 <p id="empty">Nenhum registro ainda.</p></section>
 </main>
-<footer>Criado por: Fernando Sato - Versão 1.4 - 06/12/2026 22:17</footer>
+<footer>Criado por: Fernando Sato - Versão 1.5 - 06/12/2026 22:49</footer>
 <div id="modal"><h2>Ler código de barras</h2><div class="scan-wrap"><video id="video" playsinline></video><div class="aim-box"></div><div class="aim-plus"></div></div><p id="scanMsg">Centralize o sinal de + sobre o código de barras. Só o código que estiver na mira será lido.</p><button class="btn ghost" id="btnCloseScan">Fechar</button></div>
 
 <script>
 const KEY='controleEquipamentosV14';
+let movSel='Cliente';
 let regs=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('controleEquipamentosV13')||localStorage.getItem('controleEquipamentosV12')||'[]'); let selId=null; let stream=null;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -91,14 +108,20 @@ function detect(code){
  return '';
 }
 $('barcode').addEventListener('input',e=>{const t=detect(e.target.value); if(t)$('tipo').value=t;});
+function setMov(v){movSel=(v==='Reversa')?'Reversa':'Cliente'; $('btnMovCliente').classList.toggle('active-cliente',movSel==='Cliente'); $('btnMovReversa').classList.toggle('active-reversa',movSel==='Reversa');}
+$('btnMovCliente').onclick=()=>setMov('Cliente');
+$('btnMovReversa').onclick=()=>setMov('Reversa');
 $('contrato').addEventListener('click',async()=>{try{const t=await navigator.clipboard.readText(); if(t)$('contrato').value=t.trim();}catch(e){$('contrato').focus();}});
 function render(){
+ $('cntTotal').textContent=regs.length;
+ $('cntInstalados').textContent=regs.filter(r=>r.movimento==='Cliente').length;
+ $('cntReversas').textContent=regs.filter(r=>r.movimento==='Reversa').length;
  const q=($('busca').value||'').toLowerCase();
  const list=regs.filter(r=>!q||JSON.stringify(r).toLowerCase().includes(q));
  $('empty').style.display=list.length?'none':'block';
  $('lista').innerHTML=list.map(r=>`<div class="reg${selId===r.id?' sel':''}" onclick="loadReg(${r.id})">
 <div><strong>Contrato:</strong> ${esc(r.contrato)}</div>
-<div><strong>Movimentação:</strong> <span class="badge">${esc(r.movimento)}</span></div>
+${r.movimento==='Reversa'?`<div><span class="badge">Reversa</span></div>`:''}
 <div><strong>Equipamento:</strong> ${esc(r.tipo)}</div>
 <div><strong>Código de barras:</strong> ${esc(r.barcode)}</div>
 <div><strong>Registro:</strong> ${esc(r.criadoEm||'')}</div>
@@ -111,11 +134,11 @@ ${r.movimento==='Reversa'&&!r.entregaEm?`<button class="btn deliv" type="button"
 }
 $('busca').addEventListener('input',render);
 $('btnSave').onclick=()=>{
- const r={id:Date.now(),contrato:$('contrato').value.trim(),movimento:$('movimento').value,tipo:$('tipo').value,barcode:$('barcode').value.trim(),criadoEm:now(),entregaEm:''};
+ const r={id:Date.now(),contrato:$('contrato').value.trim(),movimento:movSel,tipo:$('tipo').value,barcode:$('barcode').value.trim(),criadoEm:now(),entregaEm:''};
  if(!r.contrato||!r.tipo||!r.barcode){alert('Preencha contrato, tipo de equipamento e codigo de barras.');return;}
  regs.unshift(r); selId=r.id; saveLS(); render();
 };
-window.loadReg=id=>{const r=regs.find(x=>x.id===id); if(!r)return; selId=id; $('contrato').value=r.contrato; $('movimento').value=r.movimento; $('tipo').value=r.tipo; $('barcode').value=r.barcode; render(); window.scrollTo({top:0,behavior:'smooth'});};
+window.loadReg=id=>{const r=regs.find(x=>x.id===id); if(!r)return; selId=id; $('contrato').value=r.contrato; setMov(r.movimento); $('tipo').value=r.tipo; $('barcode').value=r.barcode; render(); window.scrollTo({top:0,behavior:'smooth'});};
 window.delReg=id=>{if(confirm('Excluir este registro?')){regs=regs.filter(x=>x.id!==id); if(selId===id)selId=null; saveLS(); render();}};
 window.dupReg=id=>{const r=regs.find(x=>x.id===id); if(!r)return; const c={...r,id:Date.now(),criadoEm:now(),entregaEm:''}; regs.unshift(c); selId=c.id; saveLS(); render();};
 window.deliverReg=id=>{const r=regs.find(x=>x.id===id); if(!r||r.movimento!=='Reversa')return; r.entregaEm=now(); saveLS(); render();};
